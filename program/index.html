@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kIVx+vQNUYGnxX22KvjRerolEnaDmT6HkXN6y530VLY=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-7qe5xZmOdBPAlV1HZxaWrqANOT02RKln+YlVIZjEFMg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kIVx+vQNUYGnxX22KvjRerolEnaDmT6HkXN6y530VLY=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-xgcTFBhmVlM6Bqdfq2NSPw42+fqXX8kfQa8oWEBx7tc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Mikro Şebeke Tasarımı: Prototip 3. sürüm</title>
@@ -385,7 +385,7 @@ svg text{font-family:var(--yazi);font-variant-numeric:tabular-nums}
 
 /* ------------------------------------------------------------------ tanıtım turu (tur.js) */
 .tur-dugme b{font-weight:600}
-.tur-giris{position:fixed;inset:0;z-index:60;background:rgba(11,20,36,.96);color:#E8EEF7;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;opacity:0;transition:opacity .35s}
+.tur-giris{position:fixed;inset:0;z-index:60;background:#0B1424;color:#E8EEF7;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;opacity:0;transition:opacity .35s}
 .tur-giris.acik{opacity:1}
 .tur-giris.kapan,.tur.kapan{opacity:0;transition:opacity .25s}
 .tg-ic{max-width:620px;width:100%;text-align:center}
@@ -394,7 +394,8 @@ svg text{font-family:var(--yazi);font-variant-numeric:tabular-nums}
 .acik .tg-hat{stroke:#F5B83D;stroke-dasharray:4 10;opacity:0;animation:tgBelir .4s .7s forwards,tgAk .9s .7s linear infinite}
 .acik .tg-hat.ters{animation:tgBelir .4s .7s forwards,tgAk .9s .7s linear infinite reverse}
 .tg-parca{opacity:0;transform:translateY(8px)}
-.tg-etiket text{fill:#9DB0CC;font-size:11px;font-weight:600;text-anchor:middle;opacity:0}
+.tg-etiket text{fill:#9DB0CC;font-size:12px;font-weight:600;text-anchor:middle;opacity:0}
+.tg-etiket .son{text-anchor:end}.tg-etiket .bas{text-anchor:start}
 .acik .tg-etiket text{animation:tgBelir .4s calc(var(--g) + .3s) forwards}
 .acik .tg-parca{animation:tgGir .5s var(--g) var(--egri) forwards}
 .acik .tg-pervane{animation:tgDon 2.2s linear infinite}
@@ -5555,7 +5556,7 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
   }
 
   // ---------------------------------------------------------------- karşılama ekranı
-  const RESIM = `<svg class="tg-resim" viewBox="0 0 420 178" aria-hidden="true">
+  const RESIM = `<svg class="tg-resim" viewBox="-58 0 536 178" aria-hidden="true">
     <path class="tg-hat" d="M70 52 H210 V85"/><path class="tg-hat" d="M350 52 H210 V85"/>
     <path class="tg-hat ters" d="M70 128 H210 V85"/><path class="tg-hat" d="M210 85 H350 V118"/>
     <g class="tg-parca" style="--g:.15s"><circle cx="70" cy="52" r="15" fill="#F5B83D"/>
@@ -5568,7 +5569,7 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
     <g class="tg-parca" style="--g:.6s"><rect x="326" y="104" width="48" height="44" rx="4" fill="#1A2B47" stroke="#E8EEF7" stroke-width="2.5"/>
       <g fill="#F5B83D" class="tg-pencere"><rect x="334" y="112" width="8" height="8"/><rect x="346" y="112" width="8" height="8"/><rect x="358" y="112" width="8" height="8"/>
       <rect x="334" y="126" width="8" height="8"/><rect x="346" y="126" width="8" height="8"/><rect x="358" y="126" width="8" height="8"/></g></g>
-    <g class="tg-etiket"><text x="70" y="100" style="--g:.25s">Güneş</text><text x="400" y="80" style="--g:.4s">Rüzgâr</text><text x="70" y="166" style="--g:.55s">Batarya</text><text x="350" y="166" style="--g:.7s">Kampüs</text></g>
+    <g class="tg-etiket"><text class="son" x="24" y="56" style="--g:.25s">Güneş</text><text class="bas" x="392" y="56" style="--g:.4s">Rüzgâr</text><text class="son" x="36" y="133" style="--g:.55s">Batarya</text><text class="bas" x="386" y="131" style="--g:.7s">Kampüs</text></g>
     <g class="tg-parca" style="--g:.05s"><circle cx="210" cy="85" r="22" fill="#0E1A2E" stroke="#F5B83D" stroke-width="2.5"/>
       <path d="M213 72l-11 15h8l-2 11 11-15h-8z" fill="#F5B83D"/></g>
   </svg>`;
@@ -5625,7 +5626,7 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
       <div class="tk-alt">${i > 0 && !A.son && !A.geriYok && !A.oto ? `<button type="button" class="tur-ikincil" data-gezi="geri">Geri</button>` : "<span></span>"}
         ${A.oto ? `<span class="tk-ipucu">Birazdan başlıyor…</span>` : A.bekle ? `<span class="tk-ipucu">Parlayan düğmeye bas</span>` : `<button type="button" class="tur-birincil" data-gezi="ileri">${A.son ? "Bitir" : "İleri"}</button>`}</div>`;
     kart.classList.remove("gir"); void kart.offsetWidth; kart.classList.add("gir");
-    hedefler(A).forEach((e, k) => { if (k === 0) try { e.scrollIntoView({ block: A.ortala ? "center" : "nearest", inline: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } });
+    hedefler(A).forEach((e, k) => { if (k === 0) try { e.scrollIntoView({ block: A.ortala ? "end" : "nearest", inline: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } });
     const odak = kart.querySelector('[data-gezi="ileri"]');
     if (odak) odak.focus({ preventScroll: true });
     if (A.oto) aramaBaslat(i);
