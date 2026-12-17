@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sHe+K0rHCS2v6gm5VT+IDlLg2Hy3+o+tCxWRbChtV1w=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-JUAOk7MjYHvMCN5Z/hS5IethNcnJH9bEAPtBHI1CYG8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-kIVx+vQNUYGnxX22KvjRerolEnaDmT6HkXN6y530VLY=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-7qe5xZmOdBPAlV1HZxaWrqANOT02RKln+YlVIZjEFMg='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Mikro Şebeke Tasarımı: Prototip 3. sürüm</title>
@@ -1581,6 +1581,18 @@ window.DIL_SOZLUK = {
 // Aralık 2026: tanıtım turu (tur.js)
 "Tanıtım": "Tour",
 "Kampüs": "Campus",
+"Demek ki bu boyutlar kampüse uygun değil. Peki doğru boyut ne? Bunu da programa buldurmak mümkün.": "So these sizes do not suit the campus. What is the right size, then? The program can find that too.",
+"Peki daha ucuzu var mı? Bunu da programa buldurmak mümkün.": "Is there a cheaper one? The program can find that too.",
+"En ucuzunu bulalım": "Let's find the cheapest",
+"Program şimdi panel, türbin, batarya ve dönüştürücünün binlerce bileşimini tek tek deneyecek. Her biri için yılın # saatini hesaplar.": "The program will now try thousands of combinations of panel, turbine, battery and converter one by one. For each it works out all # hours of the year.",
+"Birazdan başlıyor…": "Starting in a moment…",
+"En uygun sistem bulundu": "Best system found",
+"Program # sistemi denedi. Kampüs için en ucuzu:": "The program tried # systems. The cheapest for the campus:",
+"Koşullara uyan sistem bulunamadı. Arama alanındaki listeleri büyütüp yeniden deneyebilirsin.": "No system met the constraints. You can widen the lists in the search space and try again.",
+"Tablodaki bir satıra tıklarsan o sistem ekranlara yazılır ve yeniden hesaplanır.": "Click a row in the table and that system is written into the screens and calculated again.",
+"Toplam maliyet": "Total cost",
+"İlk denediğimiz sistem": "The system we tried first",
+"Yalnız şebekeye göre": "Compared with grid only",
 "Fark": "Difference",
 "# milyon TL daha pahalı": "TL # million more expensive",
 "Demek ki bu boyutlar kampüse uygun değil. Doğrusunu bulmak için En uygun boyut sekmesine geç: program binlerce sistemi dener ve en ucuzunu en üste koyar.": "So these sizes do not suit the campus. To find the right ones, go to the best size tab: the program tries thousands of systems and puts the cheapest on top.",
@@ -5466,7 +5478,10 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
       alt: "Soru şu: bu sistem 25 yılda yalnız şebekeden elektrik almaya göre ne kazandırır?" },
     { ekran: "sema", hedef: "#hesapla", baslik: "Şimdi sen dene", metin: "HESAPLA'ya bas. Program bu kampüsün yılın 8.760 saatini tek tek hesaplar.", bekle: true },
     { ekran: "sonuclar", hedef: () => doc.querySelector("#ana .ozet") || doc.querySelector("#ana .sekmeler"), baslik: "Kampüsün sonucu hazır", metin: "Program 25 yılı hesapladı:", liste: sonucListe,
-      alt: sonucYorum, son: true },
+      alt: sonucYorum, geriYok: true },
+    { ekran: "sonuclar", sekme: 7, hedef: () => { const d = doc.querySelector('#ana [data-eylem="ara"]'); return d && d.closest(".kutu"); }, baslik: "En ucuzunu bulalım", metin: "Program şimdi panel, türbin, batarya ve dönüştürücünün binlerce bileşimini tek tek deneyecek. Her biri için yılın 8.760 saatini hesaplar.", oto: true },
+    { ekran: "sonuclar", hedef: () => doc.querySelector('#ana [data-test="arama-tablo"]') || doc.querySelector('#ana [data-test="arama-ozet"]'), ortala: true, baslik: "En uygun sistem bulundu", metin: aramaMetin, liste: aramaListe,
+      alt: "Tablodaki bir satıra tıklarsan o sistem ekranlara yazılır ve yeniden hesaplanır.", son: true },
   ];
 
   // Örnek adımların değerleri: ekrandaki güncel girdiler ve son hesabın sonucu (sabit sayı yazılmaz)
@@ -5488,8 +5503,28 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
   // Sonuç yorumu: sistem şebekeden ucuzsa bunu, pahalıysa doğru boyutun nasıl bulunacağını söyler
   function sonucYorum() {
     const U = window.UYG, S = U && U.sonuc();
-    if (S && S.baz && S.ozet.NPC >= S.baz.NPC) return "Demek ki bu boyutlar kampüse uygun değil. Doğrusunu bulmak için En uygun boyut sekmesine geç: program binlerce sistemi dener ve en ucuzunu en üste koyar.";
-    return "Ayrıntılar sekmelerde: saatlik akış, maliyet ve emisyon. En uygun boyut sekmesi binlerce sistemi deneyip daha da ucuzunu arar.";
+    if (S && S.baz && S.ozet.NPC >= S.baz.NPC) return "Demek ki bu boyutlar kampüse uygun değil. Peki doğru boyut ne? Bunu da programa buldurmak mümkün.";
+    return "Peki daha ucuzu var mı? Bunu da programa buldurmak mümkün.";
+  }
+  // En uygun boyut araması: tur kendisi başlatır, bitince bulunan sistemi ilk hesapla ve şebekeyle karşılaştırır
+  function aramaMetin() {
+    const U = window.UYG, A = U && U.arama();
+    if (!A || !A.en) return "Koşullara uyan sistem bulunamadı. Arama alanındaki listeleri büyütüp yeniden deneyebilirsin.";
+    return "Program " + sayi(A.denenen) + " sistemi denedi. Kampüs için en ucuzu:";
+  }
+  function aramaListe() {
+    const U = window.UYG, A = U && U.arama(), S = U && U.sonuc();
+    if (!A || !A.en) return [];
+    const x = A.en, b = S && S.baz;
+    return [
+      ["Güneş paneli", sayi(x.Y) + " kWp"],
+      ["Rüzgâr türbini", x.adet ? sayi(x.adet) + " × " + x.model : "yok"],
+      ["Batarya", sayi(x.Enom) + " kWh"],
+      ["Dönüştürücü", sayi(x.Cinv) + " kW"],
+      ["Toplam maliyet", sayi(x.NPC / 1e6, 2) + " milyon TL"],
+      S && ["İlk denediğimiz sistem", sayi(S.ozet.NPC / 1e6, 2) + " milyon TL"],
+      b && (b.NPC > x.NPC ? ["Yalnız şebekeye göre", "%" + sayi((1 - x.NPC / b.NPC) * 100) + " daha ucuz"] : ["Yalnız şebekeyle", sayi(b.NPC / 1e6, 2) + " milyon TL"]),
+    ].filter(Boolean);
   }
   function sonucListe() {
     const U = window.UYG, S = U && U.sonuc();
@@ -5578,19 +5613,40 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
     if (i >= gecerli.length) { kapat(true); return; }
     adim = i;
     const A = gecerli[i];
-    if (A.ekran && (location.hash.slice(1).split("/")[0] || "proje") !== A.ekran && !A.son) location.hash = A.ekran;
+    const hedefAdres = A.ekran + (A.sekme ? "/" + A.sekme : "");
+    if (A.ekran && !A.son && (A.sekme ? location.hash.slice(1) !== hedefAdres : (location.hash.slice(1).split("/")[0] || "proje") !== A.ekran)) location.hash = hedefAdres;
     kok.classList.toggle("bekle", !!A.bekle);
+    kok.classList.remove("hesapta");
     const sayi = i + 1, top = gecerli.length;
     kart.innerHTML = `<div class="tk-ust"><span class="tk-no"><b>${sayi}</b><span>/ ${top}</span></span>
         <button type="button" class="tk-kapat" data-gezi="kapat" aria-label="Turu kapat" title="Turu kapat">✕</button></div>
       <div class="tk-cubuk"><i style="width:${(sayi / top) * 100}%"></i></div>
-      <h3>${A.baslik}</h3><p>${A.metin}</p>${liste(A)}${A.alt ? `<p class="tk-altmetin">${typeof A.alt === "function" ? A.alt() : A.alt}</p>` : ""}
-      <div class="tk-alt">${i > 0 && !A.son ? `<button type="button" class="tur-ikincil" data-gezi="geri">Geri</button>` : "<span></span>"}
-        ${A.bekle ? `<span class="tk-ipucu">Parlayan düğmeye bas</span>` : `<button type="button" class="tur-birincil" data-gezi="ileri">${A.son ? "Bitir" : "İleri"}</button>`}</div>`;
+      <h3>${A.baslik}</h3><p>${typeof A.metin === "function" ? A.metin() : A.metin}</p>${liste(A)}${A.alt ? `<p class="tk-altmetin">${typeof A.alt === "function" ? A.alt() : A.alt}</p>` : ""}
+      <div class="tk-alt">${i > 0 && !A.son && !A.geriYok && !A.oto ? `<button type="button" class="tur-ikincil" data-gezi="geri">Geri</button>` : "<span></span>"}
+        ${A.oto ? `<span class="tk-ipucu">Birazdan başlıyor…</span>` : A.bekle ? `<span class="tk-ipucu">Parlayan düğmeye bas</span>` : `<button type="button" class="tur-birincil" data-gezi="ileri">${A.son ? "Bitir" : "İleri"}</button>`}</div>`;
     kart.classList.remove("gir"); void kart.offsetWidth; kart.classList.add("gir");
-    hedefler(A).forEach((e, k) => { if (k === 0) try { e.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } });
+    hedefler(A).forEach((e, k) => { if (k === 0) try { e.scrollIntoView({ block: A.ortala ? "center" : "nearest", inline: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } });
     const odak = kart.querySelector('[data-gezi="ileri"]');
     if (odak) odak.focus({ preventScroll: true });
+    if (A.oto) aramaBaslat(i);
+  }
+  // Otomatik arama adımı: kart okunsun diye kısa bir bekleme, sonra arama; bitince sonraki adım
+  function aramaBaslat(i) {
+    const U = window.UYG;
+    if (!U) return;
+    const onceki = U.arama();
+    setTimeout(() => {
+      if (!kok || adim !== i) return;
+      kok.classList.add("hesapta");
+      U.ara();
+      const bak = () => {
+        if (!kok || adim !== i) return;
+        if (!U.mesgul() && U.arama() !== onceki) { kok.classList.remove("hesapta"); setTimeout(() => kok && adim === i && git(i + 1), 500); return; }
+        if (!U.mesgul() && U.arama() === onceki) { kok.classList.remove("hesapta"); git(i + 1); return; }   // arama yapılamadı (girdi hatası)
+        setTimeout(bak, 200);
+      };
+      setTimeout(bak, 400);
+    }, 2600);
   }
   const kac = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   function liste(A) {
@@ -5669,8 +5725,8 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
     if (e.key === "Escape") { e.preventDefault(); kapat(true); return; }
     if (adim < 0) return;
     const A = gecerli[adim];
-    if ((e.key === "ArrowRight" || e.key === "Enter") && !A.bekle && !e.ctrlKey && !e.metaKey) { e.preventDefault(); git(adim + 1); }
-    else if (e.key === "ArrowLeft" && !A.son) { e.preventDefault(); git(adim - 1); }
+    if ((e.key === "ArrowRight" || e.key === "Enter") && !A.bekle && !A.oto && !e.ctrlKey && !e.metaKey) { e.preventDefault(); git(adim + 1); }
+    else if (e.key === "ArrowLeft" && !A.son && !A.geriYok && !A.oto) { e.preventDefault(); git(adim - 1); }
     else if (A.bekle && e.key === "Enter" && (e.ctrlKey || e.metaKey)) hesapBekle();   // Ctrl+Enter da HESAPLA'ya basar
   }, true);
 
