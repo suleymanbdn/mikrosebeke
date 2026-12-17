@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-X60gWfO/C46uIRTJfwgsMYWdjnEWjXXSCSlLCP28qtc=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-78o66q9I3YetMJCF8SDOsG8Ow//j3Zo7q/jKnilI9HU=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-lECCtJlOiwZtRkFUJQ+H1DLcicASJCJJST/rXkbzYFc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Mikro Şebeke Tasarımı: Prototip 3. sürüm</title>
@@ -383,6 +383,85 @@ svg text{font-family:var(--yazi);font-variant-numeric:tabular-nums}
 @keyframes pop{from{opacity:0;transform:translateY(4px)}}
 #rapor{display:none}
 
+/* ------------------------------------------------------------------ tanıtım turu (tur.js) */
+.tur-dugme b{font-weight:600}
+.tur-giris{position:fixed;inset:0;z-index:60;background:rgba(11,20,36,.96);color:#E8EEF7;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;opacity:0;transition:opacity .35s}
+.tur-giris.acik{opacity:1}
+.tur-giris.kapan,.tur.kapan{opacity:0;transition:opacity .25s}
+.tg-ic{max-width:620px;width:100%;text-align:center}
+.tg-resim{width:100%;max-width:540px;height:auto;display:block;margin:0 auto 18px;overflow:visible}
+.tg-hat{fill:none;stroke:#2C4166;stroke-width:3}
+.acik .tg-hat{stroke:#F5B83D;stroke-dasharray:4 10;opacity:0;animation:tgBelir .4s .7s forwards,tgAk .9s .7s linear infinite}
+.acik .tg-hat.ters{animation:tgBelir .4s .7s forwards,tgAk .9s .7s linear infinite reverse}
+.tg-parca{opacity:0;transform:translateY(8px)}
+.tg-etiket text{fill:#9DB0CC;font-size:11px;font-weight:600;text-anchor:middle;opacity:0}
+.acik .tg-etiket text{animation:tgBelir .4s calc(var(--g) + .3s) forwards}
+.acik .tg-parca{animation:tgGir .5s var(--g) var(--egri) forwards}
+.acik .tg-pervane{animation:tgDon 2.2s linear infinite}
+.acik .tg-isin{animation:tgNabiz 2.4s ease-in-out infinite;transform-origin:70px 52px}
+.acik .tg-dolum{transform-origin:70px 141px;animation:tgDol 3s 1s ease-in-out infinite alternate;transform:scaleY(.25)}
+.tg-a{opacity:0;transform:translateY(10px)}
+.acik .tg-a{animation:tgGir .55s var(--g) var(--egri) forwards}
+.tur-giris h1{font-family:var(--yazi-sayi);font-size:40px;font-weight:700;margin:0 0 10px;color:#fff;letter-spacing:-.5px}
+.tg-ana{font-size:16px;line-height:1.55;color:#B9C6DA;margin:0 auto 22px;max-width:500px}
+.tg-uc{list-style:none;padding:0;margin:0 0 26px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tg-uc li{display:flex;align-items:center;gap:9px;background:#1A2B47;border:1px solid #2C4166;border-radius:10px;padding:9px 14px 9px 10px;font-size:14px;font-weight:600;color:#E8EEF7}
+.tg-uc b{width:24px;height:24px;border-radius:50%;background:#F5B83D;color:#0E1A2E;display:flex;align-items:center;justify-content:center;font-family:var(--yazi-sayi);font-size:13px}
+.tg-dugmeler{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tg-not{font-size:12.5px;color:#7F90AB;margin:16px 0 0}
+.tur-birincil,.tur-ikincil{appearance:none;font:inherit;font-weight:650;cursor:pointer;border-radius:9px;transition:background .15s,border-color .15s,transform .1s}
+.tur-birincil:active,.tur-ikincil:active{transform:translateY(1px)}
+.tur-birincil{background:#F5B83D;color:#0E1A2E;border:0;padding:0 20px;height:40px;font-size:14.5px}
+.tur-birincil:hover{background:#FFC857}
+.tur-ikincil{background:transparent;color:inherit;border:1px solid #2C4166;padding:0 16px;height:40px;font-size:14px}
+.tur-giris .tur-ikincil{color:#C9D4E5}
+.tur-ikincil:hover{border-color:#5AB0FF}
+.tur-birincil:focus-visible,.tur-ikincil:focus-visible,.tk-kapat:focus-visible{outline:2px solid #5AB0FF;outline-offset:2px}
+@keyframes tgGir{to{opacity:1;transform:none}}
+@keyframes tgBelir{to{opacity:1}}
+@keyframes tgAk{to{stroke-dashoffset:-14}}
+@keyframes tgDon{to{transform:rotate(360deg)}}
+@keyframes tgNabiz{50%{opacity:.45}}
+@keyframes tgDol{to{transform:scaleY(1)}}
+.tur{position:fixed;inset:0;z-index:60;pointer-events:none;transition:opacity .25s}
+.tur-perde{position:fixed;pointer-events:auto}
+.tur-delik{position:fixed;left:0;top:0;border-radius:10px;box-shadow:0 0 0 2px #F5B83D,0 0 0 200vmax rgba(7,13,25,.72);transition:transform .45s var(--egri),width .45s var(--egri),height .45s var(--egri),opacity .3s;pointer-events:none}
+.tur-delik.yok{opacity:0}
+.tur.bekle .tur-delik::after{content:"";position:absolute;inset:-2px;border-radius:12px;border:2px solid #F5B83D;animation:turHalka 1.4s ease-out infinite}
+.tur.hesapta .tur-delik::after{display:none}
+.tur.hesapta .tur-delik{opacity:0}
+.tur.hesapta .tur-perde{pointer-events:none}
+.tur.hesapta .tur-kart{opacity:.0;pointer-events:none}
+@keyframes turHalka{to{inset:-14px;opacity:0;border-radius:18px}}
+.tur-kart{position:fixed;left:0;top:0;width:330px;max-width:calc(100vw - 20px);background:var(--yuzey);color:var(--metin);border:1px solid var(--cizgi);border-radius:12px;padding:14px 16px 14px;box-shadow:0 12px 32px rgba(7,13,25,.35);pointer-events:auto;transition:transform .45s var(--egri),opacity .2s}
+.tur-kart.gir h3,.tur-kart.gir p{animation:pop .35s var(--egri)}
+.tk-ust{display:flex;align-items:center;justify-content:space-between}
+.tk-no{display:flex;align-items:baseline;gap:5px;color:var(--soluk);font-size:12.5px;font-variant-numeric:tabular-nums}
+.tk-no b{font-family:var(--yazi-sayi);font-size:22px;color:#DB9A22;line-height:1}
+.tk-kapat{appearance:none;background:none;border:0;color:var(--soluk);font-size:14px;width:28px;height:28px;border-radius:6px;cursor:pointer}
+.tk-kapat:hover{background:var(--yuzey3);color:var(--metin)}
+.tk-cubuk{height:3px;background:var(--yuzey3);border-radius:2px;margin:8px 0 12px;overflow:hidden}
+.tk-cubuk i{display:block;height:100%;background:#F5B83D;transition:width .45s var(--egri)}
+.tur-kart h3{margin:0 0 5px;font-size:17px;color:var(--baslik);font-weight:700}
+.tur-kart p{margin:0;font-size:14px;line-height:1.5;color:var(--metin2)}
+.tk-alt{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
+.tur-kart .tur-ikincil{border-color:var(--cizgi2);height:36px;font-size:13.5px}
+.tur-kart .tur-birincil{height:36px;font-size:13.5px;padding:0 18px}
+.tk-ipucu{font-size:13px;font-weight:650;color:#DB9A22}
+@media (max-width:760px){
+  .tur-giris h1{font-size:30px}
+  .tg-ana{font-size:14.5px}
+  .tur-kart{width:calc(100vw - 24px)}
+  .tur-dugme span{display:none}
+  .baslik>b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .baslik .tema-dugme{white-space:nowrap;flex:none}
+  .tur-dugme{padding:0 7px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tg-parca,.tg-a{opacity:1!important;transform:none!important}
+  .tg-hat{opacity:1!important}
+}
+
 /* ------------------------------------------------------------------ dar ekran */
 @media (max-width:1180px){
   .cerceve{grid-template-columns:40px minmax(0,1fr)}
@@ -502,7 +581,8 @@ svg text{font-family:var(--yazi);font-variant-numeric:tabular-nums}
 <div class="cerceve acilis" id="cerceve">
   <div class="baslik"><span class="logo"><svg viewBox="0 0 24 24" fill="#fff"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><b>Mikro Şebeke Tasarımı</b><span id="dosyaAdi">Bandırma kampüsü.mst</span><span class="sag">HOMER Pro benzeri arayüz · Prototip 3. sürüm · 8. hafta</span>
     <button class="tema-dugme dil-dugme" id="dilDugme" type="button" data-test="dil" data-dil="yok" aria-label="Dil / Language"></button>
-    <button class="tema-dugme" id="temaDugme" type="button" data-test="tema" aria-label="Temayı değiştir"></button></div>
+    <button class="tema-dugme" id="temaDugme" type="button" data-test="tema" aria-label="Temayı değiştir"></button>
+    <button class="tema-dugme tur-dugme" id="turDugme" type="button" aria-label="Tanıtım turu" title="Tanıtım turu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z" fill="currentColor" stroke="none"/></svg><span>Tanıtım</span></button></div>
   <nav class="menu" id="menu"></nav>
   <div class="serit" id="serit"></div>
   <nav class="dikey" id="dikey"></nav>
@@ -1493,6 +1573,49 @@ window.DIL_SOZLUK = {
 "EUR": "EUR",
 "GBP": "GBP",
 "USD": "USD",
+// Aralık 2026: tanıtım turu (tur.js)
+"Tanıtım": "Tour",
+"Kampüs": "Campus",
+"Tanıtım turu": "Tour",
+"Hoş geldin": "Welcome",
+"Bu program, bir binaya güneş paneli, rüzgâr türbini ve batarya kurunca yılın her saatinde ne olacağını hesaplar: ne kadar elektrik üretilir, ne kadarı şebekeden alınır, kaç lira tutar.": "This program works out what happens in every hour of the year when a building gets solar panels, a wind turbine and a battery: how much electricity is produced, how much is bought from the grid, and what it costs.",
+"Yeri seç": "Choose the place",
+"Parçaları ayarla": "Set up the parts",
+"HESAPLA'ya bas": "Press CALCULATE",
+"Turu başlat": "Start the tour",
+"Atla, kendim bakarım": "Skip, I will explore",
+"Tur yaklaşık bir dakika sürer. İstediğin an üst çubuktaki Tanıtım düğmesiyle yeniden açabilirsin.": "The tour takes about a minute. You can open it again any time with the Tour button in the top bar.",
+"Turu kapat": "Close the tour",
+"Geri": "Back",
+"İleri": "Next",
+"Bitir": "Finish",
+"Parlayan düğmeye bas": "Press the glowing button",
+"/ #": "/ #",
+"Önce yeri seç": "First, choose the place",
+"Şehri seçince o yerin güneş ve rüzgâr verisi kendiliğinden gelir.": "Pick a city and its solar and wind data load automatically.",
+"Panel, türbin, batarya, dönüştürücü ve şebeke. Birine tıkla, gücünü ve fiyatını yaz.": "Panel, turbine, battery, converter and grid. Click one and type its size and price.",
+"Binanın tüketimi": "The building's demand",
+"Kampüsün saat saat tüketimi hazır gelir. İstersen kendi dosyanı yüklersin.": "The campus hourly demand comes ready. You can upload your own file if you like.",
+"Güneş ve rüzgâr": "Sun and wind",
+"Seçtiğin yerin hava verisi. Çoğu zaman dokunman gerekmez.": "Weather data for the place you chose. Most of the time you do not need to touch it.",
+"Sistemin resmi": "The system at a glance",
+"Bütün parçalar tek şemada. Bir parçaya tıklayınca onun ekranı açılır.": "All parts on one diagram. Click a part to open its screen.",
+"Sekmeler": "Tabs",
+"Her ekranın alt sayfaları. Ayrıntılı ayarlar burada durur.": "Each screen's sub pages. Detailed settings live here.",
+"Kutuya yaz, o kadar": "Just type in the box",
+"Değeri değiştirmen yeter. Yanlış bir şey yazarsan kutu kırmızı olur ve nedenini söyler.": "Change the value and that is it. If you type something wrong, the box turns red and tells you why.",
+"Takılırsan": "If you get stuck",
+"Her ekranda bu düğme o ekranı iki cümleyle anlatır.": "On every screen this button explains it in two sentences.",
+"Sırayla gez": "Go in order",
+"Ekranlar yukarıdan aşağı sıralı. Geçtiğin ekran işaretlenir.": "Screens are listed top to bottom. The ones you have visited are marked.",
+"Alt çubuk": "Bottom bar",
+"Bir sorun varsa solda kırmızı yazar. Sağdaki düğme seni sonraki ekrana götürür.": "If something is wrong it shows in red on the left. The button on the right takes you to the next screen.",
+"Dil ve görünüm": "Language and look",
+"Türkçe ya da İngilizce, açık ya da koyu tema. Tanıtım düğmesi bu turu yeniden açar.": "Turkish or English, light or dark theme. The Tour button opens this tour again.",
+"Şimdi sen dene": "Now you try",
+"HESAPLA'ya bas. Yılın # saati birkaç saniyede hesaplanır.": "Press CALCULATE. All # hours of the year are worked out in a few seconds.",
+"İlk hesabın hazır": "Your first result is ready",
+"Özet, saatlik akış, maliyet ve emisyon bu sekmelerde. En uygun boyut sekmesi binlerce sistemi deneyip en ucuzunu bulur.": "Summary, hourly flow, cost and emissions are in these tabs. The best size tab tries thousands of systems and finds the cheapest.",
 "✕ Yardımı kapat": "✕ Close help"
 };
 </script>
@@ -5288,6 +5411,213 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
     // Aralık 2026: konum seçici
     konumSec, konumOpenMeteo, konumPaneliAc,
   };
+})();
+</script>
+<script>/* h08/tur.js */
+// Tanıtım turu (Aralık 2026). Program ilk kez açılınca bir karşılama ekranı çıkar; "Turu başlat" denince ekranın
+// parçaları sırayla parlatılır ve her biri birkaç kelimeyle anlatılır. Son adımda kullanıcı HESAPLA'ya kendisi basar,
+// tur sonuç sekmelerini gösterip biter. Hesaba, alanlara ve testlere dokunmaz: yalnız sayfanın üstüne bir katman çizer.
+// Bir kez görülünce tekrar açılmaz (localStorage); üst çubuktaki "Tanıtım" düğmesi ya da adresteki ?tur=1 yeniden açar.
+// Otomatik tarayıcı testlerinde (navigator.webdriver) kendiliğinden açılmaz. Yazılar Türkçedir; İngilizce seçiliyken
+// dil.js onları dil_sozluk.js'teki karşılıklarıyla değiştirir.
+(function () {
+  "use strict";
+  const doc = document, ANAHTAR = "mst-h08-tur";
+  const dar = () => window.innerWidth <= 760;
+  const grup = (i) => () => doc.querySelectorAll(".serit .grup")[i];
+
+  // hedef: CSS seçicisi (virgülle birden çok öğe olabilir, hepsini çevreleyen alan parlatılır) ya da öğe döndüren işlev
+  const ADIMLAR = [
+    { ekran: "proje", hedef: ".konum-sec", baslik: "Önce yeri seç", metin: "Şehri seçince o yerin güneş ve rüzgâr verisi kendiliğinden gelir." },
+    { ekran: "proje", hedef: grup(2), baslik: "Parçaları ayarla", metin: "Panel, türbin, batarya, dönüştürücü ve şebeke. Birine tıkla, gücünü ve fiyatını yaz." },
+    { ekran: "proje", hedef: grup(1), baslik: "Binanın tüketimi", metin: "Kampüsün saat saat tüketimi hazır gelir. İstersen kendi dosyanı yüklersin." },
+    { ekran: "proje", hedef: grup(3), baslik: "Güneş ve rüzgâr", metin: "Seçtiğin yerin hava verisi. Çoğu zaman dokunman gerekmez." },
+    { ekran: "sema", hedef: "[data-sema]", baslik: "Sistemin resmi", metin: "Bütün parçalar tek şemada. Bir parçaya tıklayınca onun ekranı açılır." },
+    { ekran: "panel", hedef: "#ana .sekmeler", baslik: "Sekmeler", metin: "Her ekranın alt sayfaları. Ayrıntılı ayarlar burada durur." },
+    { ekran: "panel", hedef: "#ana [data-alan]", baslik: "Kutuya yaz, o kadar", metin: "Değeri değiştirmen yeter. Yanlış bir şey yazarsan kutu kırmızı olur ve nedenini söyler." },
+    { ekran: "panel", hedef: "#ana .yardim", baslik: "Takılırsan", metin: "Her ekranda bu düğme o ekranı iki cümleyle anlatır." },
+    { ekran: "panel", hedef: "#sol", baslik: "Sırayla gez", metin: "Ekranlar yukarıdan aşağı sıralı. Geçtiğin ekran işaretlenir.", genis: true },
+    { ekran: "panel", hedef: "#alt", baslik: "Alt çubuk", metin: "Bir sorun varsa solda kırmızı yazar. Sağdaki düğme seni sonraki ekrana götürür." },
+    { ekran: "panel", hedef: "#dilDugme,#temaDugme,#turDugme", baslik: "Dil ve görünüm", metin: "Türkçe ya da İngilizce, açık ya da koyu tema. Tanıtım düğmesi bu turu yeniden açar." },
+    { ekran: "proje", hedef: "#hesapla", baslik: "Şimdi sen dene", metin: "HESAPLA'ya bas. Yılın 8.760 saati birkaç saniyede hesaplanır.", bekle: true },
+    { ekran: "sonuclar", hedef: "#ana .sekmeler", baslik: "İlk hesabın hazır", metin: "Özet, saatlik akış, maliyet ve emisyon bu sekmelerde. En uygun boyut sekmesi binlerce sistemi deneyip en ucuzunu bulur.", son: true },
+  ];
+
+  let kok = null, delik = null, kart = null, perdeler = [], adim = -1, kare = 0, gecerli = [];
+  const el = (etiket, sinif, html) => { const e = doc.createElement(etiket); if (sinif) e.className = sinif; if (html !== undefined) e.innerHTML = html; return e; };
+  const gorunur = (e) => { if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && getComputedStyle(e).visibility !== "hidden"; };
+  function hedefler(A) {
+    if (typeof A.hedef === "function") { const e = A.hedef(); return gorunur(e) ? [e] : []; }
+    return A.hedef.split(",").map((s) => doc.querySelector(s.trim())).filter(gorunur);
+  }
+  function alan(liste) {
+    const r = liste.map((e) => e.getBoundingClientRect());
+    const x = Math.min(...r.map((a) => a.left)), y = Math.min(...r.map((a) => a.top));
+    const sag = Math.max(...r.map((a) => a.right)), alt = Math.max(...r.map((a) => a.bottom));
+    const p = 6, W = window.innerWidth, Hh = window.innerHeight;
+    const L = Math.max(4, x - p), T = Math.max(4, y - p);
+    return { x: L, y: T, w: Math.min(W - 4, sag + p) - L, h: Math.min(Hh - 4, alt + p) - T };
+  }
+
+  // ---------------------------------------------------------------- karşılama ekranı
+  const RESIM = `<svg class="tg-resim" viewBox="0 0 420 178" aria-hidden="true">
+    <path class="tg-hat" d="M70 52 H210 V85"/><path class="tg-hat" d="M350 52 H210 V85"/>
+    <path class="tg-hat ters" d="M70 128 H210 V85"/><path class="tg-hat" d="M210 85 H350 V118"/>
+    <g class="tg-parca" style="--g:.15s"><circle cx="70" cy="52" r="15" fill="#F5B83D"/>
+      <g stroke="#F5B83D" stroke-width="3" stroke-linecap="round" class="tg-isin"><path d="M70 26v-6M70 84v-6M44 52h-6M102 52h-6M52 34l-4-4M92 74l-4-4M52 70l-4 4M92 30l-4 4"/></g></g>
+    <g class="tg-parca" style="--g:.3s"><path d="M350 92 L346 52 h8 z" fill="#5AB0FF"/>
+      <g class="tg-pervane" style="transform-origin:350px 50px"><path d="M350 50 L350 20 L355 46 Z M350 50 L376 65 L352 54 Z M350 50 L324 65 L347 53 Z" fill="#5AB0FF"/></g>
+      <circle cx="350" cy="50" r="3.5" fill="#E8EEF7"/></g>
+    <g class="tg-parca" style="--g:.45s"><rect x="50" y="110" width="40" height="36" rx="5" fill="none" stroke="#A98BEB" stroke-width="3"/>
+      <rect x="62" y="104" width="16" height="6" rx="2" fill="#A98BEB"/><rect class="tg-dolum" x="55" y="115" width="30" height="26" rx="2" fill="#A98BEB"/></g>
+    <g class="tg-parca" style="--g:.6s"><rect x="326" y="104" width="48" height="44" rx="4" fill="#1A2B47" stroke="#E8EEF7" stroke-width="2.5"/>
+      <g fill="#F5B83D" class="tg-pencere"><rect x="334" y="112" width="8" height="8"/><rect x="346" y="112" width="8" height="8"/><rect x="358" y="112" width="8" height="8"/>
+      <rect x="334" y="126" width="8" height="8"/><rect x="346" y="126" width="8" height="8"/><rect x="358" y="126" width="8" height="8"/></g></g>
+    <g class="tg-etiket"><text x="70" y="100" style="--g:.25s">Güneş</text><text x="400" y="80" style="--g:.4s">Rüzgâr</text><text x="70" y="166" style="--g:.55s">Batarya</text><text x="350" y="166" style="--g:.7s">Kampüs</text></g>
+    <g class="tg-parca" style="--g:.05s"><circle cx="210" cy="85" r="22" fill="#0E1A2E" stroke="#F5B83D" stroke-width="2.5"/>
+      <path d="M213 72l-11 15h8l-2 11 11-15h-8z" fill="#F5B83D"/></g>
+  </svg>`;
+  function karsilama() {
+    kapat(false);
+    const g = el("div", "tur-giris");
+    g.setAttribute("role", "dialog"); g.setAttribute("aria-modal", "true"); g.setAttribute("aria-label", "Hoş geldin");
+    g.innerHTML = `<div class="tg-ic">
+      ${RESIM}
+      <h1 class="tg-a" style="--g:.5s">Hoş geldin</h1>
+      <p class="tg-a tg-ana" style="--g:.65s">Bu program, bir binaya güneş paneli, rüzgâr türbini ve batarya kurunca yılın her saatinde ne olacağını hesaplar: ne kadar elektrik üretilir, ne kadarı şebekeden alınır, kaç lira tutar.</p>
+      <ol class="tg-a tg-uc" style="--g:.8s">
+        <li><b>1</b><span>Yeri seç</span></li><li><b>2</b><span>Parçaları ayarla</span></li><li><b>3</b><span>HESAPLA'ya bas</span></li></ol>
+      <div class="tg-a tg-dugmeler" style="--g:.95s">
+        <button type="button" class="tur-birincil" data-gezi="basla">Turu başlat</button>
+        <button type="button" class="tur-ikincil" data-gezi="atla">Atla, kendim bakarım</button></div>
+      <p class="tg-a tg-not" style="--g:1.05s">Tur yaklaşık bir dakika sürer. İstediğin an üst çubuktaki Tanıtım düğmesiyle yeniden açabilirsin.</p>
+    </div>`;
+    doc.body.appendChild(g);
+    kok = g;
+    requestAnimationFrame(() => g.classList.add("acik"));
+    setTimeout(() => { const b = g.querySelector('[data-gezi="basla"]'); if (b) b.focus({ preventScroll: true }); }, 400);
+  }
+
+  // ---------------------------------------------------------------- adım adım tur
+  function baslat() {
+    kapat(false);
+    gecerli = ADIMLAR.filter((A) => !(A.genis && dar()) );
+    kok = el("div", "tur");
+    for (let i = 0; i < 5; i++) { const p = el("div", "tur-perde"); perdeler.push(p); kok.appendChild(p); }
+    delik = el("div", "tur-delik");
+    kart = el("div", "tur-kart");
+    kart.setAttribute("role", "dialog"); kart.setAttribute("aria-live", "polite");
+    kok.append(delik, kart);
+    doc.body.appendChild(kok);
+    git(0);
+    const dongu = () => { if (!kok) return; konumla(); kare = requestAnimationFrame(dongu); };
+    kare = requestAnimationFrame(dongu);
+  }
+  function git(i) {
+    if (i < 0) return;
+    if (i >= gecerli.length) { kapat(true); return; }
+    adim = i;
+    const A = gecerli[i];
+    if (A.ekran && (location.hash.slice(1).split("/")[0] || "proje") !== A.ekran && !A.son) location.hash = A.ekran;
+    kok.classList.toggle("bekle", !!A.bekle);
+    const sayi = i + 1, top = gecerli.length;
+    kart.innerHTML = `<div class="tk-ust"><span class="tk-no"><b>${sayi}</b><span>/ ${top}</span></span>
+        <button type="button" class="tk-kapat" data-gezi="kapat" aria-label="Turu kapat" title="Turu kapat">✕</button></div>
+      <div class="tk-cubuk"><i style="width:${(sayi / top) * 100}%"></i></div>
+      <h3>${A.baslik}</h3><p>${A.metin}</p>
+      <div class="tk-alt">${i > 0 && !A.son ? `<button type="button" class="tur-ikincil" data-gezi="geri">Geri</button>` : "<span></span>"}
+        ${A.bekle ? `<span class="tk-ipucu">Parlayan düğmeye bas</span>` : `<button type="button" class="tur-birincil" data-gezi="ileri">${A.son ? "Bitir" : "İleri"}</button>`}</div>`;
+    kart.classList.remove("gir"); void kart.offsetWidth; kart.classList.add("gir");
+    hedefler(A).forEach((e, k) => { if (k === 0) try { e.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } });
+    const odak = kart.querySelector('[data-gezi="ileri"]');
+    if (odak) odak.focus({ preventScroll: true });
+  }
+  function konumla() {
+    const A = gecerli[adim];
+    if (!A) return;
+    const W = window.innerWidth, Hh = window.innerHeight;
+    const liste = hedefler(A);
+    let r;
+    if (liste.length) { r = alan(liste); delik.classList.remove("yok"); }
+    else { r = { x: W / 2, y: Hh / 2, w: 0, h: 0 }; delik.classList.add("yok"); }
+    delik.style.transform = `translate(${r.x}px,${r.y}px)`;
+    delik.style.width = r.w + "px"; delik.style.height = r.h + "px";
+    // Perdeler: deliğin çevresi tıklanmaz; bekleme adımında delik açık kalır (HESAPLA'ya basılabilsin)
+    const [p1, p2, p3, p4, p5] = perdeler;
+    yerlestir(p1, 0, 0, W, r.y); yerlestir(p2, 0, r.y + r.h, W, Hh - r.y - r.h);
+    yerlestir(p3, 0, r.y, r.x, r.h); yerlestir(p4, r.x + r.w, r.y, W - r.x - r.w, r.h);
+    yerlestir(p5, r.x, r.y, A.bekle ? 0 : r.w, A.bekle ? 0 : r.h);
+    // Kart: dar ekranda alt ya da üst kenarda; geniş ekranda hedefin altında, sığmazsa üstünde, o da olmazsa yanında
+    const kw = kart.offsetWidth, kh = kart.offsetHeight, ara = 14;
+    let x, y;
+    if (dar()) {
+      x = (W - kw) / 2;
+      y = r.y + r.h / 2 > Hh * 0.55 ? 12 : Hh - kh - 12;
+    } else if (r.h > Hh * 0.55 && r.w > kw + 40) { x = r.x + (r.w - kw) / 2; y = r.y + r.h - kh - 12; }   // büyük hedef: kart içinde, alt ortada
+    else if (r.y + r.h + ara + kh < Hh - 8) { y = r.y + r.h + ara; x = r.x; }
+    else if (r.y - ara - kh > 8) { y = r.y - ara - kh; x = r.x; }
+    else if (r.x + r.w + ara + kw < W - 8) { x = r.x + r.w + ara; y = r.y; }
+    else { x = r.x - ara - kw; y = r.y; }
+    x = Math.max(10, Math.min(W - kw - 10, x)); y = Math.max(10, Math.min(Hh - kh - 10, y));
+    kart.style.transform = `translate(${Math.round(x)}px,${Math.round(y)}px)`;
+  }
+  function yerlestir(e, x, y, w, h) { e.style.cssText = `left:${x}px;top:${y}px;width:${Math.max(0, w)}px;height:${Math.max(0, h)}px`; }
+  function kapat(gordu) {
+    cancelAnimationFrame(kare);
+    if (kok) { const k = kok; k.classList.add("kapan"); setTimeout(() => k.remove(), 260); }
+    kok = delik = kart = null; perdeler = []; adim = -1;
+    if (gordu) try { localStorage.setItem(ANAHTAR, "1"); } catch (e) { /* özel pencere */ }
+  }
+
+  // Bekleme adımı: HESAPLA'ya basılınca hesap bitene kadar beklenir, sonra sonuç adımına geçilir
+  function hesapBekle() {
+    const A = gecerli[adim];
+    if (!A || !A.bekle) return;
+    kok.classList.add("hesapta");
+    const U = window.UYG, t0 = Date.now();
+    const bak = () => {
+      if (!kok) return;
+      if (U && !U.calisiyor() && U.sonuc()) { kok.classList.remove("hesapta", "bekle"); setTimeout(() => kok && git(adim + 1), 500); return; }
+      if (U && !U.calisiyor() && Date.now() - t0 > 1500) { kok.classList.remove("hesapta"); return; }   // girdi hatası: hesap başlamadı
+      setTimeout(bak, 150);
+    };
+    setTimeout(bak, 300);
+  }
+
+  doc.addEventListener("click", (e) => {
+    const d = e.target.closest("[data-gezi]");
+    if (d) {
+      e.preventDefault();
+      const ne = d.dataset.gezi;
+      if (ne === "basla") baslat();
+      else if (ne === "atla" || ne === "kapat") kapat(true);
+      else if (ne === "ileri") git(adim + 1);
+      else if (ne === "geri") git(adim - 1);
+      else if (ne === "ac") karsilama();
+      return;
+    }
+    if (kok && kok.classList.contains("bekle") && e.target.closest("#hesapla")) hesapBekle();
+  });
+  doc.addEventListener("keydown", (e) => {
+    if (!kok) return;
+    if (e.key === "Escape") { e.preventDefault(); kapat(true); return; }
+    if (adim < 0) return;
+    const A = gecerli[adim];
+    if ((e.key === "ArrowRight" || e.key === "Enter") && !A.bekle && !e.ctrlKey && !e.metaKey) { e.preventDefault(); git(adim + 1); }
+    else if (e.key === "ArrowLeft" && !A.son) { e.preventDefault(); git(adim - 1); }
+    else if (A.bekle && e.key === "Enter" && (e.ctrlKey || e.metaKey)) hesapBekle();   // Ctrl+Enter da HESAPLA'ya basar
+  }, true);
+
+  // Üst çubuktaki "Tanıtım" düğmesi
+  const ust = doc.getElementById("turDugme");
+  if (ust) ust.dataset.gezi = "ac";
+
+  let gordu = false;
+  try { gordu = localStorage.getItem(ANAHTAR) === "1"; } catch (e) { /* özel pencere */ }
+  const zorla = /[?&]tur=1\b/.test(location.search);
+  if (zorla || (!gordu && !navigator.webdriver)) setTimeout(karsilama, 350);
+
+  window.TUR = { ac: karsilama, baslat, kapat: () => kapat(false), ADIMLAR };
 })();
 </script>
 </body>
