@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-78o66q9I3YetMJCF8SDOsG8Ow//j3Zo7q/jKnilI9HU=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-lECCtJlOiwZtRkFUJQ+H1DLcicASJCJJST/rXkbzYFc='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-sHe+K0rHCS2v6gm5VT+IDlLg2Hy3+o+tCxWRbChtV1w=' 'sha256-zSEAlX21EvG11OcOtsWcWAh41zQgZE0cleZT+3ddVWM=' 'sha256-v69x2vyUADdzrlhq5H7+eg/WTsLtmfMdiDDC50H7OKU=' 'sha256-7U5v0QLlyGMjkAqtPL+sULjecm9hhjQQSKdjibbDOvA=' 'sha256-ag3ALbqhTeFejTn8wjrJwn+DhcB+X9uzKSZuz0l2UqU=' 'sha256-x8CV4+lh/DaRQYqFCPXI6PwoYhrUX67LdSIh+Gs1wms=' 'sha256-D1+vo5ql+QYZ8cV8tGj5X+gqF7emtbfwYBsfbtRK7mI=' 'sha256-HZs76NR9dLeAy7Ud0tNwNe/3j3nCK6LK/2hJq+HLBXE=' 'sha256-VyNIj7w9iUyhEWqXJvCJuhtlCl1xD3S3/haaaopyH2Q=' 'sha256-PXLv6XPjLT8cyRwh6oOHJzoi8FFUPVtXeryNkHLEzbg=' 'sha256-UVSzEry1+pKeQtjFWUhoypkMk3Ve3wWm1AsFEZnVgB0=' 'sha256-akBs+l5amEubzBsKKJGgNaX3Tur9JRtYHkGb2PN4QeY=' 'sha256-7EdYL9K2txBaVr0HoMrV7cN0mwl9/R/DxBQYaXPsYSQ=' 'sha256-JUAOk7MjYHvMCN5Z/hS5IethNcnJH9bEAPtBHI1CYG8='; style-src 'unsafe-inline'; img-src data:; font-src data:; connect-src https://geocoding-api.open-meteo.com https://archive-api.open-meteo.com; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Mikro Şebeke Tasarımı: Prototip 3. sürüm</title>
@@ -447,6 +447,11 @@ svg text{font-family:var(--yazi);font-variant-numeric:tabular-nums}
 .tk-alt{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:8px}
 .tur-kart .tur-ikincil{border-color:var(--cizgi2);height:36px;font-size:13.5px}
 .tur-kart .tur-birincil{height:36px;font-size:13.5px;padding:0 18px}
+.tk-liste{margin:10px 0 0;padding:0;border-top:1px solid var(--cizgi)}
+.tk-liste div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--cizgi);font-size:13.5px}
+.tk-liste dt{color:var(--metin2)}
+.tk-liste dd{margin:0;font-weight:650;color:var(--baslik);font-family:var(--yazi-sayi);font-variant-numeric:tabular-nums;text-align:right}
+.tur-kart p.tk-altmetin{margin-top:10px;font-size:13px;color:var(--soluk)}
 .tk-ipucu{font-size:13px;font-weight:650;color:#DB9A22}
 @media (max-width:760px){
   .tur-giris h1{font-size:30px}
@@ -1576,6 +1581,24 @@ window.DIL_SOZLUK = {
 // Aralık 2026: tanıtım turu (tur.js)
 "Tanıtım": "Tour",
 "Kampüs": "Campus",
+"Fark": "Difference",
+"# milyon TL daha pahalı": "TL # million more expensive",
+"Demek ki bu boyutlar kampüse uygun değil. Doğrusunu bulmak için En uygun boyut sekmesine geç: program binlerce sistemi dener ve en ucuzunu en üste koyar.": "So these sizes do not suit the campus. To find the right ones, go to the best size tab: the program tries thousands of systems and puts the cheapest on top.",
+"Ayrıntılar sekmelerde: saatlik akış, maliyet ve emisyon. En uygun boyut sekmesi binlerce sistemi deneyip daha da ucuzunu arar.": "Details are in the tabs: hourly flow, cost and emissions. The best size tab tries thousands of systems to look for an even cheaper one.",
+"Hadi kampüs için hesaplayalım": "Let's calculate it for the campus",
+"Örneğimiz Bandırma'daki üniversite kampüsü. Kurmak istediğimiz sistem şu:": "Our example is the university campus in Bandırma. This is the system we want to build:",
+"Soru şu: bu sistem 25 yılda yalnız şebekeden elektrik almaya göre ne kazandırır?": "The question: over 25 years, what does this system save compared with buying all electricity from the grid?",
+"HESAPLA'ya bas. Program bu kampüsün yılın # saatini tek tek hesaplar.": "Press CALCULATE. The program works out every one of the # hours of the year for this campus.",
+"Kampüsün sonucu hazır": "The campus result is ready",
+"Program # yılı hesapladı:": "The program worked out # years:",
+"Ayrıntılar sekmelerde: saatlik akış, maliyet ve emisyon. En uygun boyut sekmesi binlerce sistemi deneyip en ucuzunu bulur.": "Details are in the tabs: hourly flow, cost and emissions. The best size tab tries thousands of systems and finds the cheapest.",
+"# kWp": "# kWp",
+"# milyon TL": "TL # million",
+"Bu sistemle toplam maliyet": "Total cost with this system",
+"Yalnız şebekeyle": "Grid only",
+"Kazanç": "Saving",
+"%# daha ucuz": "#% cheaper",
+"Yenilenebilir payı": "Renewable share",
 "Tanıtım turu": "Tour",
 "Hoş geldin": "Welcome",
 "Bu program, bir binaya güneş paneli, rüzgâr türbini ve batarya kurunca yılın her saatinde ne olacağını hesaplar: ne kadar elektrik üretilir, ne kadarı şebekeden alınır, kaç lira tutar.": "This program works out what happens in every hour of the year when a building gets solar panels, a wind turbine and a battery: how much electricity is produced, how much is bought from the grid, and what it costs.",
@@ -5439,9 +5462,46 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
     { ekran: "panel", hedef: "#sol", baslik: "Sırayla gez", metin: "Ekranlar yukarıdan aşağı sıralı. Geçtiğin ekran işaretlenir.", genis: true },
     { ekran: "panel", hedef: "#alt", baslik: "Alt çubuk", metin: "Bir sorun varsa solda kırmızı yazar. Sağdaki düğme seni sonraki ekrana götürür." },
     { ekran: "panel", hedef: "#dilDugme,#temaDugme,#turDugme", baslik: "Dil ve görünüm", metin: "Türkçe ya da İngilizce, açık ya da koyu tema. Tanıtım düğmesi bu turu yeniden açar." },
-    { ekran: "proje", hedef: "#hesapla", baslik: "Şimdi sen dene", metin: "HESAPLA'ya bas. Yılın 8.760 saati birkaç saniyede hesaplanır.", bekle: true },
-    { ekran: "sonuclar", hedef: "#ana .sekmeler", baslik: "İlk hesabın hazır", metin: "Özet, saatlik akış, maliyet ve emisyon bu sekmelerde. En uygun boyut sekmesi binlerce sistemi deneyip en ucuzunu bulur.", son: true },
+    { ekran: "sema", hedef: "[data-sema]", baslik: "Hadi kampüs için hesaplayalım", metin: "Örneğimiz Bandırma'daki üniversite kampüsü. Kurmak istediğimiz sistem şu:", liste: ornekListe,
+      alt: "Soru şu: bu sistem 25 yılda yalnız şebekeden elektrik almaya göre ne kazandırır?" },
+    { ekran: "sema", hedef: "#hesapla", baslik: "Şimdi sen dene", metin: "HESAPLA'ya bas. Program bu kampüsün yılın 8.760 saatini tek tek hesaplar.", bekle: true },
+    { ekran: "sonuclar", hedef: () => doc.querySelector("#ana .ozet") || doc.querySelector("#ana .sekmeler"), baslik: "Kampüsün sonucu hazır", metin: "Program 25 yılı hesapladı:", liste: sonucListe,
+      alt: sonucYorum, son: true },
   ];
+
+  // Örnek adımların değerleri: ekrandaki güncel girdiler ve son hesabın sonucu (sabit sayı yazılmaz)
+  const sayi = (x, n = 0) => Number(x).toLocaleString("tr-TR", { minimumFractionDigits: n, maximumFractionDigits: n });
+  function ornekListe() {
+    const U = window.UYG, H = window.HESAP;
+    if (!U) return [];
+    const D = U.durum();
+    let I = null;
+    try { I = H.istatistik(U.veri(), D); } catch (e) { /* veri yok */ }
+    return [
+      I && ["Tüketim", sayi(I.yukYil / 365) + " kWh/gün"],
+      ["Güneş paneli", sayi(D.panel.Y) + " kWp"],
+      D.turbin.adet > 0 && ["Rüzgâr türbini", sayi(D.turbin.adet) + " × " + D.turbin.model],
+      ["Batarya", sayi(D.batarya.Enom) + " kWh"],
+      ["Şebekeden alış", sayi(D.sebeke.alis, 2) + " TL/kWh"],
+    ].filter(Boolean);
+  }
+  // Sonuç yorumu: sistem şebekeden ucuzsa bunu, pahalıysa doğru boyutun nasıl bulunacağını söyler
+  function sonucYorum() {
+    const U = window.UYG, S = U && U.sonuc();
+    if (S && S.baz && S.ozet.NPC >= S.baz.NPC) return "Demek ki bu boyutlar kampüse uygun değil. Doğrusunu bulmak için En uygun boyut sekmesine geç: program binlerce sistemi dener ve en ucuzunu en üste koyar.";
+    return "Ayrıntılar sekmelerde: saatlik akış, maliyet ve emisyon. En uygun boyut sekmesi binlerce sistemi deneyip daha da ucuzunu arar.";
+  }
+  function sonucListe() {
+    const U = window.UYG, S = U && U.sonuc();
+    if (!S) return [];
+    const o = S.ozet, b = S.baz;
+    return [
+      ["Bu sistemle toplam maliyet", sayi(o.NPC / 1e6, 2) + " milyon TL"],
+      b && ["Yalnız şebekeyle", sayi(b.NPC / 1e6, 2) + " milyon TL"],
+      b && (b.NPC > o.NPC ? ["Kazanç", "%" + sayi((1 - o.NPC / b.NPC) * 100) + " daha ucuz"] : ["Fark", sayi((o.NPC - b.NPC) / 1e6, 2) + " milyon TL daha pahalı"]),
+      ["Yenilenebilir payı", "%" + sayi(o.fYen * 100)],
+    ].filter(Boolean);
+  }
 
   let kok = null, delik = null, kart = null, perdeler = [], adim = -1, kare = 0, gecerli = [];
   const el = (etiket, sinif, html) => { const e = doc.createElement(etiket); if (sinif) e.className = sinif; if (html !== undefined) e.innerHTML = html; return e; };
@@ -5524,13 +5584,19 @@ function nakitCubuk(yillar, w = 1100, h = 230) {
     kart.innerHTML = `<div class="tk-ust"><span class="tk-no"><b>${sayi}</b><span>/ ${top}</span></span>
         <button type="button" class="tk-kapat" data-gezi="kapat" aria-label="Turu kapat" title="Turu kapat">✕</button></div>
       <div class="tk-cubuk"><i style="width:${(sayi / top) * 100}%"></i></div>
-      <h3>${A.baslik}</h3><p>${A.metin}</p>
+      <h3>${A.baslik}</h3><p>${A.metin}</p>${liste(A)}${A.alt ? `<p class="tk-altmetin">${typeof A.alt === "function" ? A.alt() : A.alt}</p>` : ""}
       <div class="tk-alt">${i > 0 && !A.son ? `<button type="button" class="tur-ikincil" data-gezi="geri">Geri</button>` : "<span></span>"}
         ${A.bekle ? `<span class="tk-ipucu">Parlayan düğmeye bas</span>` : `<button type="button" class="tur-birincil" data-gezi="ileri">${A.son ? "Bitir" : "İleri"}</button>`}</div>`;
     kart.classList.remove("gir"); void kart.offsetWidth; kart.classList.add("gir");
     hedefler(A).forEach((e, k) => { if (k === 0) try { e.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" }); } catch (x) { e.scrollIntoView(); } });
     const odak = kart.querySelector('[data-gezi="ileri"]');
     if (odak) odak.focus({ preventScroll: true });
+  }
+  const kac = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  function liste(A) {
+    if (!A.liste) return "";
+    const l = A.liste();
+    return l.length ? `<dl class="tk-liste">${l.map(([ad, deger]) => `<div><dt>${kac(ad)}</dt><dd>${kac(deger)}</dd></div>`).join("")}</dl>` : "";
   }
   function konumla() {
     const A = gecerli[adim];
